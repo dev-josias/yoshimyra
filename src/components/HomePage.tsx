@@ -16,7 +16,7 @@ export default function HomePage() {
     <main className="overflow-hidden">
       {/* Hero Section */}
       <section
-        className="relative min-h-screen flex items-center justify-center px-6 py-20 md:py-32"
+        className="relative min-h-screen flex items-center justify-center px-6 py-20 md:py-32 overflow-hidden"
         style={{
           backgroundImage: "url('/hero.png')",
           backgroundSize: "cover",
@@ -24,40 +24,82 @@ export default function HomePage() {
           backgroundRepeat: "no-repeat",
         }}
       >
-        {/* Enhanced overlay with gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/70 via-slate-800/60 to-slate-900/70 backdrop-blur-[2px]"></div>
+        {/* Enhanced overlay with animated gradient */}
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-900/80 via-slate-800/70 to-slate-900/80 backdrop-blur-[2px]"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#00C896]/20 via-transparent to-[#5ED6E5]/20 animate-pulse"></div>
+        </div>
 
-        {/* Animated gradient orbs */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-[#00C896]/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#5ED6E5]/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        {/* Multiple animated gradient orbs */}
+        <div className="absolute top-20 left-10 w-72 h-72 bg-[#00C896]/30 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#5ED6E5]/30 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute top-1/2 left-1/4 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-500"></div>
+        <div className="absolute bottom-1/3 right-1/3 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl animate-pulse delay-1500"></div>
 
-        <div className="relative z-10 max-w-5xl mx-auto text-center">
+        {/* Floating particles effect */}
+        <div className="absolute inset-0">
+          {[...Array(20)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-1 h-1 bg-white/40 rounded-full"
+              initial={{
+                x: Math.random() * 100 - 50,
+                y: Math.random() * 100 - 50,
+                opacity: 0,
+              }}
+              animate={{
+                x: Math.random() * 100 - 50,
+                y: Math.random() * 100 - 50,
+                opacity: [0, 1, 0],
+              }}
+              transition={{
+                duration: 3 + Math.random() * 2,
+                repeat: Infinity,
+                delay: Math.random() * 2,
+              }}
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="relative z-10 max-w-6xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="mb-6"
+            className="mb-8"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-[#00C896]/10 text-[#00C896] border border-[#00C896]/30 backdrop-blur-sm">
-              <span className="relative flex h-2 w-2">
+            <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full text-sm font-semibold bg-white/10 backdrop-blur-md text-white border border-white/20 shadow-2xl">
+              <span className="relative flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00C896] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00C896]"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-[#00C896]"></span>
               </span>
-              WYBIWG
-            </span>
+              <span className="bg-gradient-to-r from-[#00C896] to-[#5ED6E5] bg-clip-text text-transparent font-bold">
+                WYBIWG
+              </span>
+              <span className="text-white/70">•</span>
+              <span className="text-white/90">
+                {isFr
+                  ? "Ce que vous achetez, c'est ce que vous recevez"
+                  : "What You Buy Is What You Get"}
+              </span>
+            </div>
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8, ease: "easeOut" }}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight text-white"
+            className="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-tight text-white"
           >
-            <span className="block mb-2">
-              {isFr ? "Des solutions digitales" : "Smart Digital Solutions"}
+            <span className="block mb-3 drop-shadow-2xl">
+              {isFr ? "Des solutions digitales" : "Smart Digital"}
             </span>
-            <span className="block bg-gradient-to-r from-[#00C896] via-[#5ED6E5] to-[#00C896] bg-clip-text text-transparent animate-gradient bg-[length:200%_auto]">
-              {isFr ? "intelligentes et inspirantes" : "That Inspire"}
+            <span className="block bg-gradient-to-r from-[#00C896] via-[#5ED6E5] via-purple-400 to-[#00C896] bg-clip-text text-transparent animate-gradient bg-[length:300%_auto] font-black drop-shadow-2xl">
+              {isFr ? "intelligentes et inspirantes" : "Solutions That Inspire"}
             </span>
           </motion.h1>
 
@@ -65,43 +107,63 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
-            className="text-xl md:text-2xl text-slate-200 mb-8 max-w-3xl mx-auto leading-relaxed"
+            className="text-xl md:text-2xl lg:text-3xl text-slate-200 mb-12 max-w-4xl mx-auto leading-relaxed font-light drop-shadow-lg"
           >
             {isFr
               ? "Yoshimyra conçoit des applications mobiles, plateformes web et outils SaaS pour transformer vos idées en produits concrets, intuitifs et durables."
               : "Yoshimyra designs mobile apps, web platforms, and SaaS tools to turn your ideas into intuitive, durable, and impactful products."}
           </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.6, duration: 0.6, type: "spring" }}
-            className="text-base md:text-lg font-semibold uppercase tracking-wider text-[#85efd5] mb-10"
-          >
-            {slogan}
-          </motion.p>
-
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            className="flex flex-col sm:flex-row gap-6 justify-center items-center"
           >
             <LocalizedLink
               href="/portfolio"
-              className="group relative px-8 py-4 rounded-full text-white font-semibold bg-gradient-to-r from-[#00C896] to-[#5ED6E5] shadow-lg shadow-[#00C896]/30 hover:shadow-xl hover:shadow-[#00C896]/40 hover:scale-105 transition-all duration-300 overflow-hidden"
+              className="group relative px-10 py-5 rounded-full text-white font-bold text-lg bg-gradient-to-r from-[#00C896] to-[#5ED6E5] shadow-2xl shadow-[#00C896]/40 hover:shadow-[#00C896]/60 hover:scale-110 transition-all duration-500 overflow-hidden border border-white/20"
             >
-              <span className="relative z-10">
+              <span className="relative z-10 flex items-center gap-2">
                 {isFr ? "Explorer nos réalisations" : "Explore our works"}
+                <svg
+                  className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M13 7l5 5m0 0l-5 5m5-5H6"
+                  />
+                </svg>
               </span>
-              <span className="absolute inset-0 bg-gradient-to-r from-[#5ED6E5] to-[#00C896] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#5ED6E5] to-[#00C896] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="absolute inset-0 rounded-full bg-white/20 transform scale-0 group-hover:scale-100 transition-transform duration-700"></div>
             </LocalizedLink>
 
             <LocalizedLink
               href="/contact"
-              className="px-8 py-4 rounded-full text-white font-semibold bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 hover:scale-105 transition-all duration-300"
+              className="group px-10 py-5 rounded-full text-white font-bold text-lg bg-white/10 backdrop-blur-lg border-2 border-white/30 hover:bg-white/20 hover:scale-110 hover:border-white/50 transition-all duration-500 shadow-xl hover:shadow-2xl hover:shadow-white/20"
             >
-              {isFr ? "Nous contacter" : "Contact us"}
+              <span className="flex items-center gap-2">
+                {isFr ? "Nous contacter" : "Contact us"}
+                <svg
+                  className="w-5 h-5 group-hover:scale-110 transition-transform duration-300"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+              </span>
             </LocalizedLink>
           </motion.div>
         </div>

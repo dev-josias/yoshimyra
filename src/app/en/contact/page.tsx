@@ -41,7 +41,7 @@ export default function ContactPageEn() {
           </motion.a>
 
           <motion.a
-            href="https://wa.me/212776987747"
+            href="https://wa.me/212776987755"
             target="_blank"
             rel="noopener noreferrer"
             initial={{ opacity: 0, y: 20 }}
@@ -54,7 +54,7 @@ export default function ContactPageEn() {
               WhatsApp
             </h3>
             <p className="text-[#00C896] font-medium group-hover:underline">
-              +212 776987747
+              +212 776987755
             </p>
           </motion.a>
         </div>
