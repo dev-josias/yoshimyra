@@ -2,80 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-
-const projects = [
-  {
-    name: "BeatPoket",
-    description: {
-      fr: "Application iOS de séparation de stems musicales en temps réel. Séparez n'importe quelle chanson en voix, batterie, basse et instruments instantanément.",
-      en: "iOS app for real-time music stem separation. Instantly separate any song into vocals, drums, bass, and instruments.",
-    },
-    url: "https://apps.apple.com/us/app/beatpoket/id6749765328",
-    websiteUrl: "https://beatpoket.com",
-    type: "Mobile App",
-    icon: "🎵",
-  },
-  {
-    name: "Mozahik",
-    description: {
-      fr: "Plateforme de rencontres avec reconnaissance faciale en direct et messagerie temps réel.",
-      en: "Dating platform with live facial recognition and real-time messaging.",
-    },
-    url: "https://mozahik.com",
-    type: "Web Platform",
-    icon: "💑",
-  },
-  {
-    name: "CtrlKeyboard",
-    description: {
-      fr: "Clavier Android intelligent avec commandes vocales pour écrire, corriger, copier, coller…",
-      en: "Smart Android keyboard with voice commands for typing, correcting, copying, pasting…",
-    },
-    url: "https://play.google.com/store/apps/details?id=com.mimshak.ctrlkeyboard",
-    type: "Mobile App",
-    icon: "⌨️",
-  },
-  {
-    name: "DomusAdvisor",
-    description: {
-      fr: "Plateforme immobilière pour maisons modulaires haut de gamme. Site multilingue.",
-      en: "Real estate platform for high-end modular homes. Multilingual site.",
-    },
-    url: "https://www.domusadvisor.immo",
-    type: "Web Platform",
-    icon: "🏠",
-  },
-  {
-    name: "Panda House",
-    description: {
-      fr: "Plateforme immobilière suisse moderne, responsive et optimisée mobile.",
-      en: "Modern Swiss real estate platform, responsive and mobile-optimized.",
-    },
-    url: "https://www.panda-house.ch/",
-    type: "Web Platform",
-    icon: "🐼",
-  },
-  {
-    name: "DR Media",
-    description: {
-      fr: "Site web professionnel pour services médiatiques et de communication.",
-      en: "Professional website for media and communication services.",
-    },
-    url: "https://dr-media.ch",
-    type: "Web Platform",
-    icon: "📺",
-  },
-  {
-    name: "Love2",
-    description: {
-      fr: "Application mobile de communication 1-to-1 avec appels vidéo/audio et messages sécurisés.",
-      en: "1-to-1 mobile communication app with video/audio calls and secure messaging.",
-    },
-    url: "https://play.google.com/store/apps/details?id=com.app.love2",
-    type: "Mobile App",
-    icon: "💬",
-  },
-];
+import { projects } from "@/data/projects";
 
 export default function ProduitsPage() {
   const pathname = usePathname();
@@ -149,8 +76,8 @@ export default function ProduitsPage() {
                           ? "Voir sur l'App Store"
                           : "View on App Store"
                         : isFr
-                        ? "Voir le projet"
-                        : "View project"}
+                          ? "Voir le projet"
+                          : "View project"}
                       <svg
                         className="w-5 h-5 ml-2"
                         fill="none"

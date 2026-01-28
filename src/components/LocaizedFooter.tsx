@@ -60,10 +60,6 @@ export default function LocalizedFooter() {
               {locale === "fr" ? "Vérification" : "Verification"}
             </h4>
             <div className="space-y-2 text-sm text-slate-600">
-              <p>
-                <span className="font-medium">D-U-N-S Number:</span>{" "}
-                <strong className="text-slate-900">854869663</strong>
-              </p>
               <a
                 href="https://www.dnb.com/business-directory/company-profiles.yoshimyra.be5f769bd170fc72eae7ecf9b853c61e.html"
                 target="_blank"

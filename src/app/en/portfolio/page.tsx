@@ -1,73 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-
-const projects = [
-  {
-    name: "BeatPoket",
-    description: {
-      en: "iOS app for real-time music stem separation. Instantly separate any song into vocals, drums, bass, and instruments.",
-    },
-    url: "https://apps.apple.com/us/app/beatpoket/id6749765328",
-    websiteUrl: "https://beatpoket.com",
-    type: "Mobile App",
-    icon: "🎵",
-  },
-  {
-    name: "Mozahik",
-    description: {
-      en: "A dating platform with live facial recognition and real-time chat. Web + Mobile (React Native).",
-    },
-    url: "https://mozahik.com",
-    type: "Web Platform",
-    icon: "💑",
-  },
-  {
-    name: "CtrlKeyboard",
-    description: {
-      en: "Smart Android keyboard with voice editing and productivity commands. Available on Play Store.",
-    },
-    url: "https://play.google.com/store/apps/details?id=com.mimshak.ctrlkeyboard",
-    type: "Mobile App",
-    icon: "⌨️",
-  },
-  {
-    name: "DomusAdvisor",
-    description: {
-      en: "Real estate platform showcasing luxury modular homes. Multi-language, modern UI.",
-    },
-    url: "https://www.domusadvisor.immo/en",
-    type: "Web Platform",
-    icon: "🏠",
-  },
-  {
-    name: "Panda House",
-    description: {
-      en: "Swiss real estate platform for a modern and mobile-first experience.",
-    },
-    url: "https://www.panda-house.ch/",
-    type: "Web Platform",
-    icon: "🐼",
-  },
-  {
-    name: "DR Media",
-    description: {
-      en: "Professional website for media and communication services.",
-    },
-    url: "https://dr-media.ch",
-    type: "Web Platform",
-    icon: "📺",
-  },
-  {
-    name: "Love2",
-    description: {
-      en: "One-to-one mobile communication app with audio/video calls and secure chat.",
-    },
-    url: "https://play.google.com/store/apps/details?id=com.app.love2",
-    type: "Mobile App",
-    icon: "💬",
-  },
-];
+import { projects } from "@/data/projects";
 
 export default function ProductsPage() {
   return (
