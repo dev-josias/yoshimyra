@@ -1,9 +1,13 @@
+import AppPolicies from "@/components/privacy/AppPolicies";
+
 export default function PrivacyPolicyFr() {
   return (
     <main className="max-w-3xl mx-auto py-16 px-4 text-gray-800">
       <h1 className="text-3xl font-bold mb-6">Politique de Confidentialité</h1>
 
       <p className="mb-4">Dernière mise à jour : 2 juillet 2025</p>
+
+      <AppPolicies language="fr" />
 
       <p className="mb-4">
         Cette politique décrit comment <strong>Yoshimyra SARL</strong> collecte,

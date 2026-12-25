@@ -6,6 +6,8 @@ import Image from "next/image";
 import LocalizedLink from "@/components/LocalizedLink";
 import LanguageSwitch from "@/components/LanguageSwitch";
 import clsx from "clsx";
+import { policyLanguage } from "./privacy/links";
+import PrivacyNavigation from "./privacy/PrivacyNavigation";
 
 export default function LocalizedHeader() {
   const pathname = usePathname();
@@ -27,6 +29,9 @@ export default function LocalizedHeader() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isHome]);
+
+  const policy = policyLanguage(pathname);
+  if (policy) return <PrivacyNavigation language={policy} />;
 
   const navItems = {
     en: [

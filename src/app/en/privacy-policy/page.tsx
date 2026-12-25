@@ -1,4 +1,4 @@
-import React from "react";
+import AppPolicies from "@/components/privacy/AppPolicies";
 
 export default function PrivacyPolicyEn() {
   return (
@@ -6,6 +6,8 @@ export default function PrivacyPolicyEn() {
       <h1 className="text-3xl font-bold mb-6">Privacy Policy</h1>
 
       <p className="mb-4">Last updated: July 2, 2025</p>
+
+      <AppPolicies language="en" />
 
       <p className="mb-4">
         This policy explains how <strong>Yoshimyra SARL</strong> collects, uses,

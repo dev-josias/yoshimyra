@@ -1,20 +1,32 @@
 "use client";
 
 import Link from "next/link";
+import { appNames, policyLanguage, policyPaths } from "./privacy/links";
 import { usePathname } from "next/navigation";
 
 export default function LocalizedFooter() {
   const pathname = usePathname();
   const locale = pathname.startsWith("/en") ? "en" : "fr";
 
+  const policy = policyLanguage(pathname);
+  if (policy) {
+    return (
+      <footer lang={policy} className="border-t border-slate-200 p-6 text-center text-sm text-slate-600">
+        © {new Date().getFullYear()} Yoshimyra SARL · {appNames[policy]}
+      </footer>
+    );
+  }
+
   const legalLinks = {
     en: [
-      { href: "/privacy-policy", label: "Privacy Policy" },
+      { href: "/en/privacy-policy", label: "Privacy Policy" },
+      { href: policyPaths.en, label: "Word First · Privacy" },
       { href: "/terms-of-service", label: "Terms & Conditions" },
       { href: "/refund-policy", label: "Refund Policy" },
     ],
     fr: [
       { href: "/privacy-policy", label: "Politique de confidentialité" },
+      { href: policyPaths.fr, label: "Parole d’abord · Confidentialité" },
       { href: "/terms-of-service", label: "Conditions générales" },
       { href: "/refund-policy", label: "Politique de remboursement" },
     ],
